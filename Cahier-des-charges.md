@@ -43,12 +43,61 @@ L'objectif principal est d'optimiser la gestion des enquêtes criminelles en app
 
 * **Priorité :** Très haute
 
-* **Utilisateurs :** Enquêteurs / Superviseurs
+* **Utilisateurs :**
+   * Enquêteurs : Ils ajoutent les preuves, consultent leur statut, les classent par type.
+   * Experts scientifiques : Ils analysent certaines preuves, les commentent, et archivent les résultats après analyse.
 
 * **Fonction :** Créer, modifier, suivre les affaires (type de crime, lieu, statut de l'enquête, date d'ouverture/fermeture).
 
-### Gestion des affaires criminelles
+### Gestion des preuves
 
-* **Priorité :**
+* **Priorité :** Très haute
 
-* **Utilisateurs :**
+* **Utilisateurs :** 
+   * Enquêteurs : Ils ajoutent les preuves, consultent leur statut, les classent par type.
+   * Experts scientifiques : Ils analysent certaines preuves, les commentent, et archivent les résultats après analyse.
+
+* **Fonction :** Enregistrer et classer les preuves collectées (biologiques, électroniques, armes, etc.), avec descriptions détaillées.
+
+### Accès sécurisé et journalisation
+
+* **Priorité :** Très haute
+
+* **Utilisateurs :** 
+   * Tous les utilisateurs : Enquêteurs, superviseurs, et experts ont chacun des niveaux d’accès définis selon leur rôle.
+   * Administrateurs système : Ils s’occupent de la gestion des droits d’accès et de la sécurité.
+
+* **Fonction :** Accès sécurisé avec gestion des rôles et journalisation des actions (qui fait quoi et quand).
+
+
+### Gestion des suspects et témoins
+
+* **Priorité :** Haute
+
+* **Utilisateurs :** 
+   * Enquêteurs : Ils gèrent les informations des suspects et leur lien avec les affaires.
+   * Superviseurs : Vérifient et valident les liens suspects/affaires, ajustent les priorités de recherche.
+
+* **Fonction :** Enregistrer et suivre les informations sur les suspects et témoins (nom, description physique, alibis, relations avec l'enquête).
+
+### Recherche et filtres avancés
+
+* **Priorité :** Haute
+
+* **Utilisateurs :** 
+   * Enquêteurs : Ils doivent pouvoir retrouver facilement des informations.
+   * Superviseurs : Accès à des filtres plus larges pour des analyses globales.
+
+* **Fonction :** Pouvoir rechercher des affaires, preuves, suspects ou témoins via des filtres spécifiques (ex. par crime, localisation, etc.).
+
+### Génération de rapports d’enquête
+
+* **Priorité :** Moyenne
+
+* **Utilisateurs :** 
+   * Enquêteurs : Ils peuvent générer des rapports à tout moment.
+   * Superviseurs : Ils reçoivent des rapports récapitulatifs à des moments clés (réunions, clôture d’affaires).
+
+* **Fonction :** Créer des rapports automatiques d’avancement avec statistiques (affaires résolues, preuves traitées).
+
+## 7. Exigences non fonctionnelles
