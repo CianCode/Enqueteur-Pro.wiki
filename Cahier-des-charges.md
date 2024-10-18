@@ -101,3 +101,41 @@ L'objectif principal est d'optimiser la gestion des enquêtes criminelles en app
 * **Fonction :** Créer des rapports automatiques d’avancement avec statistiques (affaires résolues, preuves traitées).
 
 ## 7. Exigences non fonctionnelles
+
+### Facilité d'utilisation
+Le système doit être simple à prendre en main pour des utilisateurs non techniques, notamment pour les enquêteurs qui ne sont pas experts en informatique. Il doit être intuitif, avec une navigation fluide afin d’éviter toute perte de temps lors de la saisie d’informations. Chaque minute compte lorsqu’on gère une enquête, et un outil complexe risque de ralentir le travail.
+
+### Fiabilité et disponibilité
+Le système doit être constamment disponible, sans pannes fréquentes, avec des données toujours accessibles même en cas de coupure ou de maintenance. L'accès à des preuves ou des informations cruciales ne peut pas être compromis, car cela bloquerait une enquête en cours.
+
+### Sécurité des données
+Les informations sensibles doivent être protégées contre toute fuite ou accès non autorisé. Il est impératif que les données concernant les suspects, témoins et preuves restent confidentielles, car la moindre faille pourrait compromettre une enquête ou mettre des personnes en danger.
+
+### Performances
+Le système doit être capable de traiter rapidement les recherches et requêtes, même lorsque de grandes quantités de données sont en jeu, comme dans le cas de plusieurs affaires ou de centaines de preuves. Les informations doivent être facilement accessibles pour ne pas ralentir le déroulement des enquêtes urgentes.
+
+### Scalabilité
+Le système doit être conçu pour évoluer avec le nombre croissant d’affaires et d’utilisateurs, sans perte de performance ou de gestion des données. À mesure que la ville de Cyberville s’étend et que le nombre de crimes augmente, le système doit rester performant même avec une charge de travail multipliée.
+
+### Traçabilité et journalisation
+Chaque action effectuée dans le système doit être tracée, de manière à savoir qui a accédé à quelles données, qui a modifié quoi, etc. Cela permet de vérifier l’historique des enquêtes et de s'assurer que toutes les procédures ont été respectées, limitant ainsi les abus et les erreurs.
+
+### Conformité aux lois et régulations
+Le système doit respecter les lois locales en matière de protection des données, notamment celles relatives aux suspects, victimes et témoins. Toute faille dans la protection des informations pourrait entraîner des conséquences juridiques et compromettre des enquêtes, il est donc crucial que le système soit conforme à toutes les régulations.
+
+### Temps de réponse aux incidents
+En cas de problème, un mécanisme doit être mis en place pour permettre une réaction rapide, que ce soit à travers un support technique ou un protocole de récupération des données. Les enquêtes ne pouvant pas s’interrompre, il est essentiel que le système soit rétabli rapidement en cas d’incident.
+
+## 8. Contraintes
+### Charte graphique
+Voici les critères qui régissent les aspects visuels de l'interface
+
+* **Simplicité :** interface sobre et épurée, navigation intuitive, accès rapide aux informations sans distractions inutiles.
+* **Contraste et lisibilité :** texte clair et très lisible, fort contraste, pour faciliter la lecture même en cas de fatigue ou dans des conditions difficiles.
+* **Codes couleur fonctionnels :** code couleur intuitif pour indiquer les statuts des affaires et identifier rapidement les différentes sections (preuves, suspects, etc.).
+* **Organisation claire des informations :** informations bien organisées avec des sections distinctes, permettant un accès rapide sans naviguer inutilement.
+* **Uniformité :** interface cohérente avec des éléments visuels uniformes (boutons, icônes, menus) pour éviter toute confusion.
+* **Utilisation de symboles et icônes :** icônes et symboles clairs pour les actions importantes, facilitant la reconnaissance rapide des fonctions clés.
+* **Pas de surcharge visuelle :** éviter la surcharge d’informations à l’écran, avec la possibilité de filtrer pour se concentrer sur l’essentiel.
+* **Responsive, mais adapté au bureau :** système responsive, optimisé pour les ordinateurs de bureau, tout en restant utilisable sur tablettes pour le travail sur le terrain.
+* **Pas de fioritures :** pas d’animations ou d’effets graphiques inutiles, pour éviter de ralentir le système ou perturber la navigation.
