@@ -139,3 +139,21 @@ Voici les critères qui régissent les aspects visuels de l'interface
 * **Pas de surcharge visuelle :** éviter la surcharge d’informations à l’écran, avec la possibilité de filtrer pour se concentrer sur l’essentiel.
 * **Responsive, mais adapté au bureau :** système responsive, optimisé pour les ordinateurs de bureau, tout en restant utilisable sur tablettes pour le travail sur le terrain.
 * **Pas de fioritures :** pas d’animations ou d’effets graphiques inutiles, pour éviter de ralentir le système ou perturber la navigation.
+
+## 9. Budget
+Le budget est compris entre 85 000 € et 250 000 € pour l'intégralité du projet, ce qui comprend le développement, l'infrastructure, la sécurité, la formation et la maintenance initiale. À raison de 50 000 € à 150 000 € pour le développement logiciel, cela équivaut à une estimation variant selon la complexité des fonctionnalités et les options choisies.
+
+## 10. Planification
+Voici la temporalité idéale précisée par Mr. Détective :
+
+* Analyse et Planification (1 à 2 mois)
+* Conception et Prototypage (2 à 3 mois)
+* Développement Complet (4 à 6 mois)
+* Test et Ajustements (1 à 2 mois)
+* Déploiement et Formation (1 mois)
+* Suivi et Maintenance (en continu)
+
+Ce planning permettra au système de répondre précisément aux besoins des utilisateurs tout en assurant un développement et une utilisation efficaces.
+
+## 11. Minimum Viable Product
+Dans la première version du logiciel, l'accent sera mis sur la gestion des preuves, l'interface utilisateur simplifiée, et les fonctions de base de sécurité, avec la possibilité d'évoluer selon les besoins identifiés lors des premières phases d'utilisation.
