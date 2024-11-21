@@ -1,8 +1,11 @@
 # Diagramme
 
-![]("C:\Users\noahr\OneDrive - EPHEC asbl\BAC2\dev2\projet\diagrammeUML.png")
+![Untitled diagram-2024-11-21-231831](https://github.com/user-attachments/assets/f7984476-d3c6-45b6-98e1-58dc29edf159)
 
-## Le système de gestion de cas criminels implémente une série de classes permettant une organisation hiérarchique des données et une simplification de la logique métier. Ce système offre un modèle extensible pour gérer des cas criminels, leurs participants, les preuves associées, et bien plus.
+
+## Explication du diagramme
+
+Le système de gestion de cas criminels implémente une série de classes permettant une organisation hiérarchique des données et une simplification de la logique métier. Ce système offre un modèle extensible pour gérer des cas criminels, leurs participants, les preuves associées, et bien plus.
 
 Case (Dossier de Cas)
 Un objet Case représente un cas criminel unique. Il inclut les informations nécessaires à son suivi et à sa gestion.
