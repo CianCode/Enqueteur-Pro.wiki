@@ -151,13 +151,7 @@ verify_access() : Vérifie si un utilisateur possède les droits nécessaires.
 modify_access() : Modifie le niveau d’accès d’un utilisateur.
 Contrôleurs
 Les contrôleurs assurent l’interface entre la logique métier et l’interface utilisateur ou la base de données. Ils vérifient la validité des actions avant de modifier la base et utilisent les classes ci-dessus pour garantir la cohérence et la lisibilité du code.
-### Code
-
-
-
-
-
-
+# Code
 classDiagram
     class Case {
         + case_id : int
