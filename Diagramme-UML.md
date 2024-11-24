@@ -6,120 +6,129 @@ Le logiciel de gestion de cas criminels repose sur une série de classes permett
 Case
 Représente un dossier d'enquête criminelle.
 
-Attributs :
-case_id : Identifiant unique du dossier.
-crime_type : Type de crime (par exemple, vol, meurtre).
-location : Lieu du crime.
-open_date et close_date : Dates d'ouverture et de clôture de l'enquête.
-status : État actuel du dossier (ouvert, fermé, en cours).
-evidence_list : Liste des preuves associées (objets Evidence).
-participation_list : Liste des personnes impliquées avec leur rôle (objets TypeParticipation).
-Méthodes :
-add_evidence() : Ajoute une preuve au dossier.
-add_participation() : Ajoute un participant au dossier.
-change_status() : Modifie l'état de l'enquête.
-generate_report() : Génère un rapport complet sur l'enquête.
-display_details() : Affiche les détails du dossier.
+1.  Attributs :
+* case_id : Identifiant unique du dossier.
+* crime_type : Type de crime (par exemple, vol, meurtre).
+* location : Lieu du crime.
+* open_date et close_date : Dates d'ouverture et de clôture de l'enquête.
+* status : État actuel du dossier (ouvert, fermé, en cours).
+* evidence_list : Liste des preuves associées (objets Evidence).
+* participation_list : Liste des personnes impliquées avec leur rôle (objets TypeParticipation).
+2.  Méthodes :
+* add_evidence() : Ajoute une preuve au dossier.
+* add_participation() : Ajoute un participant au dossier.
+* change_status() : Modifie l'état de l'enquête.
+* generate_report() : Génère un rapport complet sur l'enquête.
+* display_details() : Affiche les détails du dossier.
+
 Personne
 Représente une personne impliquée dans des enquêtes (suspect, témoin, victime).
 
-Attributs :
-person_id : Identifiant unique.
-name : Nom complet.
-date_of_birth : Date de naissance.
-physical_description : Description physique.
-contact_info : Coordonnées.
-involved_cases : Liste des enquêtes liées (objets Case).
-Méthodes :
-add_case() : Ajoute une enquête dans laquelle la personne est impliquée.
-display_profile() : Affiche les informations personnelles et les dossiers associés.
+1. Attributs :
+* person_id : Identifiant unique.
+* name : Nom complet.
+* date_of_birth : Date de naissance.
+* physical_description : Description physique.
+* contact_info : Coordonnées.
+* involved_cases : Liste des enquêtes liées (objets Case).
+2. Méthodes :
+* add_case() : Ajoute une enquête dans laquelle la personne est impliquée.
+* display_profile() : Affiche les informations personnelles et les dossiers associés.
+
 TypeParticipation
 Représente un rôle joué par une personne dans une enquête donnée.
 
-Attributs :
-participation_id : Identifiant unique.
-type_role : Rôle joué (suspect, témoin, victime).
-linked_case : Référence à l'enquête concernée.
-person : Référence à l'objet Personne.
-Méthodes :
-display_participation() : Affiche les détails de la participation.
+1. Attributs :
+* participation_id : Identifiant unique.
+* type_role : Rôle joué (suspect, témoin, victime).
+* linked_case : Référence à l'enquête concernée.
+* person : Référence à l'objet Personne.
+2. Méthodes :
+* display_participation() : Affiche les détails de la participation.
+
 Evidence
 Représente une preuve associée à une enquête.
 
-Attributs :
-evidence_id : Identifiant unique.
-evidence_type : Type de preuve (biologique, électronique, etc.).
-description : Description détaillée de la preuve.
-collection_date et collection_location : Date et lieu de collecte.
-linked_case : Référence à l'enquête liée.
-Méthodes :
-archive() : Archive la preuve.
-display_details() : Affiche les informations relatives à la preuve.
+1. Attributs :
+* evidence_id : Identifiant unique.
+* evidence_type : Type de preuve (biologique, électronique, etc.).
+* description : Description détaillée de la preuve.
+* collection_date et collection_location : Date et lieu de collecte.
+* linked_case : Référence à l'enquête liée.
+2. Méthodes :
+* archive() : Archive la preuve.
+* display_details() : Affiche les informations relatives à la preuve.
+
 User
 Représente un utilisateur du système, comme un enquêteur ou un superviseur.
 
-Attributs :
-user_id, name : Identifiant et nom.
-role : Rôle dans le système (par exemple, "Enquêteur").
-access_level : Niveau d'accès.
-tracked_cases : Liste des enquêtes suivies (objets Case).
-Méthodes :
-assign_case() : Assigne un dossier à l'utilisateur.
-generate_report() : Génère un rapport pour une enquête spécifique.
-modify_case() : Modifie un dossier existant.
-display_cases() : Affiche les dossiers suivis par l'utilisateur.
+1. Attributs :
+* user_id, name : Identifiant et nom.
+* role : Rôle dans le système (par exemple, "Enquêteur").
+* access_level : Niveau d'accès.
+* tracked_cases : Liste des enquêtes suivies (objets Case).
+2.  Méthodes :
+* assign_case() : Assigne un dossier à l'utilisateur.
+* generate_report() : Génère un rapport pour une enquête spécifique.
+* modify_case() : Modifie un dossier existant.
+* display_cases() : Affiche les dossiers suivis par l'utilisateur.
+
 ActionLog
 Journalise les actions effectuées dans le système.
 
-Attributs :
-action_id : Identifiant unique.
-action_date : Date de l'action.
-user : Référence à l'utilisateur ayant effectué l'action.
-action_description : Description de l'action.
-linked_case : Référence au dossier concerné.
-Méthodes :
-log_action() : Enregistre une action.
-display_history() : Affiche l'historique des actions pour un dossier.
-search_actions() : Recherche des actions spécifiques dans une période donnée.
+1. Attributs :
+* action_id : Identifiant unique.
+* action_date : Date de l'action.
+* user : Référence à l'utilisateur ayant effectué l'action.
+* action_description : Description de l'action.
+* linked_case : Référence au dossier concerné.
+2.  Méthodes :
+* log_action() : Enregistre une action.
+* display_history() : Affiche l'historique des actions pour un dossier.
+* search_actions() : Recherche des actions spécifiques dans une période donnée.
+
 Report
 Représente un rapport généré pour une enquête.
 
-Attributs :
-report_id, report_date : Identifiant et date du rapport.
-content : Contenu du rapport.
-linked_case : Référence à l'enquête concernée.
-Méthodes :
-generate_content() : Génère le contenu du rapport.
-export() : Exporte le rapport dans un format donné.
-display_report() : Affiche le contenu du rapport.
+1.  Attributs :
+* report_id, report_date : Identifiant et date du rapport.
+* content : Contenu du rapport.
+* linked_case : Référence à l'enquête concernée.
+2.  Méthodes :
+* generate_content() : Génère le contenu du rapport.
+* export() : Exporte le rapport dans un format donné.
+* display_report() : Affiche le contenu du rapport.
+
 SearchFilter
 Permet de rechercher des dossiers ou des preuves selon des critères spécifiques.
 
-Attributs :
-search_criteria : Critères de recherche.
-results : Liste des résultats trouvés.
-Méthodes :
-execute_search() : Exécute une recherche sur les dossiers.
-apply_filter() : Applique un filtre supplémentaire.
-display_results() : Affiche les résultats.
+1. Attributs :
+* search_criteria : Critères de recherche.
+* results : Liste des résultats trouvés.
+2. Méthodes :
+* execute_search() : Exécute une recherche sur les dossiers.
+* apply_filter() : Applique un filtre supplémentaire.
+* display_results() : Affiche les résultats.
+
 CaseStatus
 Gère l'état d'un dossier et son historique.
 
-Attributs :
-status : État actuel.
-status_history : Historique des états.
-Méthodes :
-update_status() : Met à jour l'état.
-display_current_status() : Affiche l'état actuel.
-display_status_history() : Affiche l'historique des états.
+1. Attributs :
+* status : État actuel.
+* status_history : Historique des états.
+2. Méthodes :
+* update_status() : Met à jour l'état.
+* display_current_status() : Affiche l'état actuel.
+* display_status_history() : Affiche l'historique des états.
+
 AccessControl
 Gère les niveaux d'accès des utilisateurs.
 
-Attributs :
-access_level : Niveau d'accès.
-associated_user : Utilisateur associé.
-Méthodes :
-set_access(), verify_access(), modify_access() : Gestion des droits d'accès.
+1. Attributs :
+* access_level : Niveau d'accès.
+* associated_user : Utilisateur associé.
+2. Méthodes :
+* set_access(), verify_access(), modify_access() : Gestion des droits d'accès.
 
 # code
 classDiagram
