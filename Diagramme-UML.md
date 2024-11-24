@@ -3,7 +3,8 @@
 ## description du diagramme
 Le logiciel de gestion de cas criminels repose sur une série de classes permettant de structurer et d'organiser les informations relatives à des enquêtes, des preuves, des individus impliqués, et des utilisateurs du système. Cette hiérarchie introduit différents niveaux d'abstraction, rendant la gestion des enquêtes efficace et évolutive.
 
-Case
+**Case**
+
 Représente un dossier d'enquête criminelle.
 
 1.  Attributs :
@@ -21,7 +22,8 @@ Représente un dossier d'enquête criminelle.
 * generate_report() : Génère un rapport complet sur l'enquête.
 * display_details() : Affiche les détails du dossier.
 
-Personne
+**Personne**
+
 Représente une personne impliquée dans des enquêtes (suspect, témoin, victime).
 
 1. Attributs :
@@ -35,7 +37,8 @@ Représente une personne impliquée dans des enquêtes (suspect, témoin, victim
 * add_case() : Ajoute une enquête dans laquelle la personne est impliquée.
 * display_profile() : Affiche les informations personnelles et les dossiers associés.
 
-TypeParticipation
+**TypeParticipation**
+
 Représente un rôle joué par une personne dans une enquête donnée.
 
 1. Attributs :
@@ -46,7 +49,8 @@ Représente un rôle joué par une personne dans une enquête donnée.
 2. Méthodes :
 * display_participation() : Affiche les détails de la participation.
 
-Evidence
+**Evidence**
+
 Représente une preuve associée à une enquête.
 
 1. Attributs :
@@ -59,7 +63,8 @@ Représente une preuve associée à une enquête.
 * archive() : Archive la preuve.
 * display_details() : Affiche les informations relatives à la preuve.
 
-User
+**User**
+
 Représente un utilisateur du système, comme un enquêteur ou un superviseur.
 
 1. Attributs :
@@ -73,7 +78,8 @@ Représente un utilisateur du système, comme un enquêteur ou un superviseur.
 * modify_case() : Modifie un dossier existant.
 * display_cases() : Affiche les dossiers suivis par l'utilisateur.
 
-ActionLog
+**ActionLog**
+
 Journalise les actions effectuées dans le système.
 
 1. Attributs :
@@ -99,7 +105,8 @@ Représente un rapport généré pour une enquête.
 * export() : Exporte le rapport dans un format donné.
 * display_report() : Affiche le contenu du rapport.
 
-SearchFilter
+**SearchFilter**
+
 Permet de rechercher des dossiers ou des preuves selon des critères spécifiques.
 
 1. Attributs :
@@ -110,7 +117,8 @@ Permet de rechercher des dossiers ou des preuves selon des critères spécifique
 * apply_filter() : Applique un filtre supplémentaire.
 * display_results() : Affiche les résultats.
 
-CaseStatus
+**CaseStatus**
+
 Gère l'état d'un dossier et son historique.
 
 1. Attributs :
@@ -121,7 +129,8 @@ Gère l'état d'un dossier et son historique.
 * display_current_status() : Affiche l'état actuel.
 * display_status_history() : Affiche l'historique des états.
 
-AccessControl
+**AccessControl**
+
 Gère les niveaux d'accès des utilisateurs.
 
 1. Attributs :
