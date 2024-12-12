@@ -6,8 +6,6 @@
 - **Postconditions** :
   - Initialise les attributs pour se connecter à une base de données PostgreSQL.
   - Configure l'hôte, le port et les informations d'identification de la base de données.
-- **Raises** :
-  - Aucune exception explicitement levée.
 
 ---
 
@@ -43,8 +41,6 @@
   - Une connexion à la base de données doit avoir été établie.
 - **Postconditions** :
   - Ferme la connexion et le curseur associés à la base de données.
-- **Raises** :
-  - Aucune exception explicitement levée.
 
 ---
 
