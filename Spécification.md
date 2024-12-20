@@ -134,5 +134,7 @@
   - `investigation_id` est un identifiant valide pour une enquête.
 - **Postconditions** :  
   - Met à jour les conteneurs de détails avec les données de l'enquête.
-
+# info du prof
+mettre une description de chaque spec 
++ les pre ne soit pas que des paramettre + pas que des return dans les post
 
