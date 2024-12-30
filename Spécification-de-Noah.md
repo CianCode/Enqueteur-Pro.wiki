@@ -1,4 +1,4 @@
-# Spécification de la page
+# Spécification de la classe DatabaseController
 
 ## __init__()
 * Preconditions:
