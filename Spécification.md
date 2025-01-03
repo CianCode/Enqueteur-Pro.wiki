@@ -1,4 +1,4 @@
-# Spécification des 5 fonctions principales de `InvestigationController`
+# Spécification des 5 fonctions  de `InvestigationController`
 
 ## **1. `add_investigation(name, type_crime_id, status, date_open, date_close=None)`**
 
