@@ -1,54 +1,99 @@
- Spécification de la classe `DatabaseController`
+# Spec : `PersonneController`
 
- `__init__(self)`
-- **Préconditions** :
-  - Les variables d'environnement `POSTGRES_PASSWORD`, `POSTGRES_USER` et `POSTGRES_DB` doivent être configurées.
-- **Postconditions** :
-  - Initialise les attributs pour se connecter à une base de données PostgreSQL.
-  - Configure l'hôte, le port et les informations d'identification de la base de données.
+La classe **`PersonneController`** gère les opérations liées aux personnes (suspects, témoins, etc.) dans le cadre des enquêtes. Elle utilise la classe `DatabaseController` pour interagir avec la base de données.
 
 ---
 
- `connect(self)`
-- **Préconditions** :
-  - Les attributs `db_user`, `db_password`, `db_name`, `db_host` et `db_port` doivent être valides.
-- **Postconditions** :
-  - Établit une connexion à la base de données et crée un curseur.
-- **Raises** :
-  - `psycopg2.OperationalError` si la connexion à la base de données échoue.
-  - `psycopg2.DatabaseError` pour d'autres erreurs liées à la base de données.
+## Méthodes
+
+### 1. `add_person`
+
+Ajoute une personne (suspect, témoin) dans la base de données.
+
+**Paramètres**  
+| Nom               | Type   | Description                                                                 |
+|--------------------|--------|-----------------------------------------------------------------------------|
+| `first_name`       | `str`  | Prénom de la personne.                                                     |
+| `last_name`        | `str`  | Nom de famille de la personne.                                             |
+| `description`      | `str`  | Description détaillée de la personne.                                      |
+| `alibi`            | `str`  | Alibi fourni par la personne.                                              |
+| `type_personne_id` | `int`  | Identifiant du type de personne (suspect, témoin, etc.).                   |
+
+**Préconditions**  
+- Tous les paramètres doivent être valides et non `None`.
+- Le champ `type_personne_id` doit exister dans la table `TypePersonne`.
+
+**Postconditions**  
+- Une nouvelle personne est ajoutée dans la table `Person`.
+- L'ID de la nouvelle personne est retourné.
 
 ---
 
- `execute_query(self, query, params=None, fetch_results=False)`
-- **Préconditions** :
-  - Une connexion active à la base de données doit exister.
-  - `query` est une chaîne SQL valide.
-  - `params` est une liste, un tuple ou `None`.
-- **Postconditions** :
-  - Exécute la requête SQL et retourne les résultats si `fetch_results` est `True`.
-  - Les modifications sont validées si aucune exception n'est levée.
-- **Raises** :
-  - `psycopg2.ProgrammingError` si la requête SQL est incorrecte.
-  - `psycopg2.DataError` si des données invalides sont fournies.
-  - `psycopg2.IntegrityError` pour des violations d'intégrité (par exemple, clé primaire dupliquée).
-  - `psycopg2.DatabaseError` pour d'autres erreurs liées à la base de données.
+### 2. `delete_person`
+
+Supprime une personne en fonction de son identifiant.
+
+**Paramètres**  
+| Nom         | Type   | Description                                     |
+|-------------|--------|-------------------------------------------------|
+| `person_id` | `int`  | Identifiant de la personne à supprimer.         |
+
+**Préconditions**  
+- `person_id` doit exister dans la table `Person`.
+
+**Postconditions**  
+- La personne correspondant à l'ID fourni est supprimée de la base de données si elle existe.
 
 ---
 
- `close_connection(self)`
-- **Préconditions** :
-  - Une connexion à la base de données doit avoir été établie.
-- **Postconditions** :
-  - Ferme la connexion et le curseur associés à la base de données.
+### 3. `list_people_for_investigation`
+
+Liste toutes les personnes (suspects, témoins, etc.) associées à une enquête spécifique.
+
+**Paramètres**  
+| Nom                | Type   | Description                                         |
+|---------------------|--------|-----------------------------------------------------|
+| `investigation_id`  | `int`  | Identifiant de l'enquête pour laquelle lister les personnes. |
+
+**Préconditions**  
+- `investigation_id` doit exister dans la table `Investigation`.
+- Les relations entre `Person`, `TypePersonne` et `Report` doivent être correctement configurées.
+
+**Postconditions**  
+- Une liste des personnes associées à l'enquête est retournée.  
+  Chaque personne inclut son prénom, son nom, et son type (suspect, témoin, etc.).
 
 ---
 
- `get_version(self)`
-- **Préconditions** :
-  - Une connexion active à la base de données doit exister.
-- **Postconditions** :
-  - Retourne la version du serveur PostgreSQL.
-- **Raises** :
-  - `psycopg2.DatabaseError` si la requête échoue.
+### 4. `update_person`
 
+Met à jour les informations d'une personne dans la base de données.
+
+**Paramètres**  
+| Nom               | Type    | Description                                                             |
+|--------------------|---------|-------------------------------------------------------------------------|
+| `person_id`        | `int`   | Identifiant de la personne à mettre à jour.                             |
+| `first_name`       | `str`   | (Optionnel) Nouveau prénom de la personne.                              |
+| `last_name`        | `str`   | (Optionnel) Nouveau nom de famille de la personne.                      |
+| `description`      | `str`   | (Optionnel) Nouvelle description de la personne.                        |
+| `alibi`            | `str`   | (Optionnel) Nouvel alibi de la personne.                                |
+| `type_personne_id` | `int`   | (Optionnel) Nouvel identifiant du type de personne.                     |
+
+**Préconditions**  
+- `person_id` doit exister dans la table `Person`.
+- Les champs fournis pour mise à jour doivent être valides.
+
+**Postconditions**  
+- Les informations de la personne sont mises à jour dans la base de données pour les champs spécifiés.
+
+---
+
+## Notes
+
+- Toutes les méthodes s'appuient sur la classe `DatabaseController` pour exécuter des requêtes SQL.
+- Les paramètres sont protégés contre les injections SQL grâce à l'utilisation de requêtes paramétrées.
+- Les tables suivantes sont utilisées dans les opérations :  
+  - `Person`  
+  - `TypePersonne`  
+  - `Report`  
+  - `Investigation`
